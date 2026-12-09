@@ -19,6 +19,14 @@ brew install theangrypit/tap/mailcrawl
 3. `update formula` in this repo downloads the release, refuses it unless the attestation came from that repo's `release.yml` and the checksum matches, then installs and tests the formula and opens a pull request.
 4. The owner merges it. Every formula pins the file's SHA-256, so Homebrew refuses a file that changed after release.
 
+## Repository settings this relies on
+
+Code can't hold these, so they are set on GitHub:
+
+- Each tool's repo has a tag ruleset on `v*` that only the owner can bypass, so nobody else can cut a release.
+- Each tool's repo has immutable releases turned on, so a published file can't be replaced.
+- This repo allows GitHub Actions to create pull requests, and `main` takes changes only through a pull request. A pull request opened by `update formula` gets no `tap tests` run of its own (GitHub starts no workflow from its own token), so that update run's link in the pull request body is its check.
+
 ## Check a file yourself
 
 ```bash

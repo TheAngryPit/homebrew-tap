@@ -40,18 +40,21 @@ jobs:
         shell: bash
         run: scripts/fetch-release.sh "$FORMULA" "$TAG"
 
-      - name: Style, audit, install and test
+      - name: Commit the formula on an update branch
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "update/$FORMULA-$TAG"
+          git add "Formula/$FORMULA.rb"
+          git commit -m "$FORMULA $TAG"
+
+      - name: Style, audit, install and test the committed formula
         shell: bash
         run: scripts/check-formulae.sh
 
       - name: Open a pull request
         shell: bash
         run: |
-          branch="update/$FORMULA-$TAG"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch -c "$branch"
-          git add "Formula/$FORMULA.rb"
-          git commit -m "$FORMULA $TAG"
-          git push origin "$branch"
+          git push origin "update/$FORMULA-$TAG"
           gh pr create --title "$FORMULA $TAG" --body "Built from the attested release asset of TheAngryPit/$FORMULA $TAG. The attestation, checksum, brew audit, install and test passed in this run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

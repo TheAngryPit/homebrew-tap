@@ -17,7 +17,7 @@ asset="$name-$version.tar.gz"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 gh release download "$tag" --repo "$repo" --dir "$work" --pattern "$asset" --pattern SHA256SUMS
-gh attestation verify "$work/$asset" --repo "$repo" --signer-workflow "$repo/.github/workflows/release.yml"
+gh attestation verify "$work/$asset" --repo "$repo" --signer-workflow "$repo/.github/workflows/release.yml" --source-ref "refs/tags/$tag" --deny-self-hosted-runners
 expected="$(awk -v f="$asset" '$2 == f || $2 == "*"f {print $1}' "$work/SHA256SUMS")"
 actual="$(shasum -a 256 "$work/$asset" | awk '{print $1}')"
 if [[ -z "$expected" || "$expected" != "$actual" ]]; then
