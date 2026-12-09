@@ -1,0 +1,57 @@
+name: update formula
+
+on:
+  workflow_dispatch:
+    inputs:
+      formula:
+        description: "Formula to update"
+        required: true
+        type: choice
+        options: [mailcrawl]
+      tag:
+        description: "Release tag, for example v0.1.0"
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: update-${{ inputs.formula }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: update
+    runs-on: macos-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      attestations: read
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      FORMULA: ${{ inputs.formula }}
+      TAG: ${{ inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Download the release, verify its attestation and checksum
+        shell: bash
+        run: scripts/fetch-release.sh "$FORMULA" "$TAG"
+
+      - name: Style, audit, install and test
+        shell: bash
+        run: scripts/check-formulae.sh
+
+      - name: Open a pull request
+        shell: bash
+        run: |
+          branch="update/$FORMULA-$TAG"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add "Formula/$FORMULA.rb"
+          git commit -m "$FORMULA $TAG"
+          git push origin "$branch"
+          gh pr create --title "$FORMULA $TAG" --body "Built from the attested release asset of TheAngryPit/$FORMULA $TAG. The attestation, checksum, brew audit, install and test passed in this run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

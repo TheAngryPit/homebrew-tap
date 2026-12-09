@@ -1,0 +1,27 @@
+class Mailcrawl < Formula
+  include Language::Python::Virtualenv
+
+  desc "Local mail archive with search, thread reads and a read-only MCP server"
+  homepage "https://github.com/TheAngryPit/mailcrawl"
+  url "@URL@"
+  sha256 "@SHA256@"
+  license "MIT"
+
+  depends_on "python-setuptools" => :build
+  depends_on "python@3.14"
+
+  def install
+    virtualenv_install_with_resources
+  end
+
+  test do
+    config = testpath/"config.toml"
+    archive = testpath/"archive"
+    output = shell_output(
+      "#{bin}/mailcrawl --home #{archive} --config #{config} --json init --account personal --email ada@example.com",
+    )
+    assert_match '"ok": true', output
+    output = shell_output("#{bin}/mailcrawl --home #{archive} --config #{config} --json stats --account personal")
+    assert_match '"ok": true', output
+  end
+end
