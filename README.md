@@ -11,8 +11,20 @@ brew install theangrypit/tap/mailcrawl
 | Formula | What it is |
 |---|---|
 | [mailcrawl](https://github.com/TheAngryPit/mailcrawl) | Local mail archive with search, thread reads and a read-only MCP server |
+| [thehivecomb](https://github.com/TheAngryPit/TheHiveComb) | Local skill vault gateway for Apple silicon and Linux x86_64 (Ubuntu 24.04 preview) |
 
-## How a release gets here
+## TheHiveComb beta
+
+```bash
+brew install theangrypit/tap/thehivecomb
+thehivecomb --help
+```
+
+Already installed? Run `brew update` followed by `brew upgrade theangrypit/tap/thehivecomb`. The formula installs the gateway files and CLI. Keep your vault and follow the [OpenClaw upgrade steps](https://github.com/TheAngryPit/TheHiveComb/blob/v0.1.0-beta.4/integrations/openclaw/README.md#upgrade-to-beta4) for a separately installed plugin. Restart existing services only when idle. The formula does not enroll agents or enable automatic suggestions.
+
+We verify both archives from the immutable GitHub release before updating their checksums here.
+
+## How a Mailcrawl release gets here
 
 1. A version tag on the tool's repo starts its `release` workflow. Only the owner can create version tags.
 2. That workflow builds the files in GitHub Actions, runs the tool's checks, attests where the files were built, and publishes them to an immutable GitHub release.
