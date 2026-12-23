@@ -15,7 +15,10 @@ brew install theangrypit/tap/mailcrawl
 
 ## TheHiveComb beta
 
+The gateway requires Node 26.15.1 or a newer 26.x patch. If `"$(brew --prefix node@26)/bin/node" --version` still reports an older patch after installation, run `brew upgrade node@26` before starting the gateway.
+
 ```bash
+brew update
 brew install theangrypit/tap/thehivecomb
 thehivecomb --help
 ```

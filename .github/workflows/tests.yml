@@ -54,12 +54,18 @@ jobs:
           persist-credentials: false
       - name: Check the installed gateway and the bundled plugin
         run: |
+          brew update
           brew tap --custom-remote theangrypit/tap "$GITHUB_WORKSPACE"
           brew trust --tap theangrypit/tap
           brew install --build-from-source theangrypit/tap/thehivecomb
           export PATH="$(brew --prefix node@26)/bin:$PATH"
           root="$RUNNER_TEMP/comb"
           cp -R "$(brew --prefix theangrypit/tap/thehivecomb)/libexec" "$root"
+          node --input-type=module - "$root" <<'JS'
+          const { supportedGatewayNode } = await import(process.argv[2] + "/dist/src/gateway/cli.js");
+          console.log(process.version);
+          if (!supportedGatewayNode(process.versions.node)) throw new Error("Unsupported Node version for the installed Comb gateway");
+          JS
           codesign --verify --strict --check-notarization "$root/dist/src/native/comb-hook-darwin-arm64"
           curl -fsSL --retry 3 https://raw.githubusercontent.com/TheAngryPit/TheHiveComb/16b6cbf3655c26d218625511aea4b5ed164d5c30/scripts/check-host-install.mjs -o "$root/scripts/check-host-install.mjs"
           echo "53d1a0d3606c9826654bf3dd02a0d282ae98a5b0c7f562e554672e781ae56146  $root/scripts/check-host-install.mjs" | shasum -a 256 -c -
