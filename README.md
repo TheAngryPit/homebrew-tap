@@ -20,7 +20,11 @@ brew install theangrypit/tap/thehivecomb
 thehivecomb --help
 ```
 
-Already installed? Run `brew update` followed by `brew upgrade theangrypit/tap/thehivecomb`. The formula installs the gateway files and CLI. Keep your vault and follow the [OpenClaw upgrade steps](https://github.com/TheAngryPit/TheHiveComb/blob/v0.1.0-beta.4/integrations/openclaw/README.md#upgrade-to-beta4) for a separately installed plugin. Restart existing services only when idle. The formula does not enroll agents or enable automatic suggestions.
+**Upgrading from beta.4?** Read the [upgrade and rollback guide](https://github.com/TheAngryPit/TheHiveComb/blob/v0.1.0-beta.5/docs/upgrade.md) first. Save the gateway command and directory, make a private backup and keep verified copies of the old gateway and plugin. Homebrew can remove the previous version.
+
+When the gateway is idle, run `brew update` and `brew upgrade theangrypit/tap/thehivecomb`. Restart the gateway with the same vault and settings. The formula installs the gateway and CLI without enrolling agents or enabling suggestions.
+
+Check the gateway startup result for a locally linked plugin. If you installed through ClawHub, follow the [separate plugin upgrade steps](https://github.com/TheAngryPit/TheHiveComb/releases/tag/v0.1.0-beta.5), including the check for a pinned version. Restart OpenClaw when idle after a plugin update.
 
 We verify both archives from the immutable GitHub release before updating their checksums here.
 
