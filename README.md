@@ -23,11 +23,11 @@ brew install theangrypit/tap/thehivecomb
 thehivecomb --help
 ```
 
-**Upgrading from beta.4?** Read the [upgrade and rollback guide](https://github.com/TheAngryPit/TheHiveComb/blob/v0.1.0-beta.5/docs/upgrade.md) first. Save the gateway command and directory, make a private backup and keep verified copies of the old gateway and plugin. Homebrew can remove the previous version.
+**Upgrading from beta.4?** Read the [upgrade and rollback guide](https://github.com/TheAngryPit/TheHiveComb/blob/v0.1.0-beta.5/docs/upgrade.md) first and follow its beta.4 to beta.5 steps before upgrading to beta.6. Save the gateway command and directory, make a private backup and keep verified copies of the old gateway and plugin. Homebrew can remove the previous version.
 
-When the gateway is idle, run `brew update` and `brew upgrade theangrypit/tap/thehivecomb`. Restart the gateway with the same vault and settings. The formula installs the gateway and CLI without enrolling agents or enabling suggestions.
+**Upgrading from beta.5?** Read the [beta.6 upgrade and rollback guide](https://github.com/TheAngryPit/TheHiveComb/blob/v0.1.0-beta.6/docs/upgrade.md). Save a private backup and verified copies of the old gateway and plugin first. If you use ClawHub, confirm the matching plugin is available. When the gateway is idle, run `brew update` and `brew upgrade theangrypit/tap/thehivecomb`. Restart the gateway with the same vault and settings. The formula installs the gateway and CLI without enrolling agents or enabling suggestions.
 
-Check the gateway startup result for a locally linked plugin. If you installed through ClawHub, follow the [separate plugin upgrade steps](https://github.com/TheAngryPit/TheHiveComb/releases/tag/v0.1.0-beta.5), including the check for a pinned version. Restart OpenClaw when idle after a plugin update.
+Check the gateway startup result for a locally linked plugin. If you installed through ClawHub, follow the [separate plugin upgrade steps](https://github.com/TheAngryPit/TheHiveComb/blob/v0.1.0-beta.6/docs/clawhub.md#update-a-clawhub-copy), including the check for a pinned version. Restart OpenClaw when idle after a plugin update.
 
 We verify both archives from the immutable GitHub release before updating their checksums here.
 
