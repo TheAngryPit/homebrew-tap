@@ -3,8 +3,8 @@ class Mailcrawl < Formula
 
   desc "Local mail archive with search, thread reads and a read-only MCP server"
   homepage "https://github.com/TheAngryPit/mailcrawl"
-  url "https://github.com/TheAngryPit/mailcrawl/releases/download/v0.2.1/mailcrawl-0.2.1.tar.gz"
-  sha256 "6660ac9805a9c7080690742030082f3fcf96f4ec124eca087f5af6f8d302f9ee"
+  url "https://github.com/TheAngryPit/mailcrawl/releases/download/v0.2.2/mailcrawl-0.2.2.tar.gz"
+  sha256 "7ff29a843e795ff6cc609a78a4a1f5096a263046ff00902ed3c275e41c0bf166"
   license "MIT"
 
   depends_on "python-setuptools" => :build
