@@ -2,11 +2,11 @@ class Thehivecomb < Formula
   desc "Local skill vault gateway"
   homepage "https://github.com/TheAngryPit/TheHiveComb"
   if OS.mac?
-    url "https://github.com/TheAngryPit/TheHiveComb/releases/download/v0.1.0-beta.5/thehivecomb-0.1.0-beta.5-darwin-arm64.tar.gz"
-    sha256 "1997e49a91366390646c82b9424824a5e4b0deeb845b8ad4e6c9ff911be946e3"
+    url "https://github.com/TheAngryPit/TheHiveComb/releases/download/v0.1.0-beta.6/thehivecomb-0.1.0-beta.6-darwin-arm64.tar.gz"
+    sha256 "954baff21d7ac585b963059967d5bd4a726683b32d44c5ecdd20fca82bccf4be"
   else
-    url "https://github.com/TheAngryPit/TheHiveComb/releases/download/v0.1.0-beta.5/thehivecomb-0.1.0-beta.5-linux-x64.tar.gz"
-    sha256 "d94f2b750ebe11649dc2ca66778aeb8a037a0bed689010af4257425c356259ce"
+    url "https://github.com/TheAngryPit/TheHiveComb/releases/download/v0.1.0-beta.6/thehivecomb-0.1.0-beta.6-linux-x64.tar.gz"
+    sha256 "10e7f0b85a1d42c2ca20d9606f16efe0bd4f51d28b5cfaa508c2c198f19594ec"
   end
   license "MIT"
 
