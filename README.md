@@ -15,19 +15,23 @@ brew install theangrypit/tap/mailcrawl
 
 ## TheHiveComb beta
 
-The gateway requires Node 26.15.1 or a newer 26.x patch. If `"$(brew --prefix node@26)/bin/node" --version` still reports an older patch after installation, run `brew upgrade node@26` before starting the gateway.
+Install the gateway once on Apple silicon or Linux x86_64. The formula includes the CLI and the local gateway. You decide which agents to enroll. Automatic suggestions stay off by default.
 
-```bash
+```sh
 brew update
 brew install theangrypit/tap/thehivecomb
-thehivecomb --help
+thehivecomb --version
 ```
 
-**Upgrading from beta.4?** Read the [upgrade and rollback guide](https://github.com/TheAngryPit/TheHiveComb/blob/v0.1.0-beta.5/docs/upgrade.md) first and follow its beta.4 to beta.5 steps before upgrading to beta.6. Save the gateway command and directory, make a private backup and keep verified copies of the old gateway and plugin. Homebrew can remove the previous version.
+Expect `0.1.0-beta.7`. The gateway requires Node 26.15.1 or a newer 26.x patch. If `"$(brew --prefix node@26)/bin/node" --version` shows an older patch, run `brew upgrade node@26` before starting the gateway.
 
-**Upgrading from beta.5?** Read the [beta.6 upgrade and rollback guide](https://github.com/TheAngryPit/TheHiveComb/blob/v0.1.0-beta.6/docs/upgrade.md). Save a private backup and verified copies of the old gateway and plugin first. If you use ClawHub, confirm the matching plugin is available. When the gateway is idle, run `brew update` and `brew upgrade theangrypit/tap/thehivecomb`. Restart the gateway with the same vault and settings. The formula installs the gateway and CLI without enrolling agents or enabling suggestions.
+**Try Hermes.** The [sample walkthrough](https://github.com/TheAngryPit/TheHiveComb/blob/v0.1.0-beta.7/docs/hermes.md) uses a separate profile. You can try the shared vault without a Jev key and remove the connection when you finish.
 
-Check the gateway startup result for a locally linked plugin. If you installed through ClawHub, follow the [separate plugin upgrade steps](https://github.com/TheAngryPit/TheHiveComb/blob/v0.1.0-beta.6/docs/clawhub.md#update-a-clawhub-copy), including the check for a pinned version. Restart OpenClaw when idle after a plugin update.
+**Upgrade from beta.6.** Read the [update and rollback guide](https://github.com/TheAngryPit/TheHiveComb/blob/v0.1.0-beta.7/docs/upgrade.md) before upgrading. Keep a private backup, the old service command and verified copies of the old gateway and plugin. Homebrew can remove the previous version. For a ClawHub plugin, confirm that [the matching version](https://github.com/TheAngryPit/TheHiveComb/blob/v0.1.0-beta.7/docs/clawhub.md#update-a-clawhub-copy) is available first.
+
+When the gateway is idle, run `brew update` and `brew upgrade theangrypit/tap/thehivecomb`. Restart the service with its existing settings. Check the linked plugin result at startup. Update a ClawHub install separately and restart OpenClaw when idle. Check one known skill before removing your backup.
+
+**On an older beta?** Use the [beta.4 to beta.5 steps](https://github.com/TheAngryPit/TheHiveComb/blob/v0.1.0-beta.5/docs/upgrade.md) and [beta.5 to beta.6 steps](https://github.com/TheAngryPit/TheHiveComb/blob/v0.1.0-beta.6/docs/upgrade.md) as needed. Use the archived releases for the intermediate versions. Homebrew installs the current formula.
 
 We verify both archives from the immutable GitHub release before updating their checksums here.
 
