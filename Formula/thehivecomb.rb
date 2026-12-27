@@ -2,11 +2,11 @@ class Thehivecomb < Formula
   desc "Local skill vault gateway"
   homepage "https://github.com/TheAngryPit/TheHiveComb"
   if OS.mac?
-    url "https://github.com/TheAngryPit/TheHiveComb/releases/download/v0.1.0-beta.6/thehivecomb-0.1.0-beta.6-darwin-arm64.tar.gz"
-    sha256 "954baff21d7ac585b963059967d5bd4a726683b32d44c5ecdd20fca82bccf4be"
+    url "https://github.com/TheAngryPit/TheHiveComb/releases/download/v0.1.0-beta.7/thehivecomb-0.1.0-beta.7-darwin-arm64.tar.gz"
+    sha256 "3f684c4dbb32afb339959890dbc17fd6f39264398b81c84c663acb7e0fd84e1d"
   else
-    url "https://github.com/TheAngryPit/TheHiveComb/releases/download/v0.1.0-beta.6/thehivecomb-0.1.0-beta.6-linux-x64.tar.gz"
-    sha256 "10e7f0b85a1d42c2ca20d9606f16efe0bd4f51d28b5cfaa508c2c198f19594ec"
+    url "https://github.com/TheAngryPit/TheHiveComb/releases/download/v0.1.0-beta.7/thehivecomb-0.1.0-beta.7-linux-x64.tar.gz"
+    sha256 "1286f5e80effa9b33f2519887f2810c22f7f6d40f279f55a329c36726834e784"
   end
   license "MIT"
 
@@ -32,6 +32,8 @@ class Thehivecomb < Formula
   end
 
   test do
+    assert_equal "0.1.0-beta.7", shell_output("#{bin}/thehivecomb --version").strip
+    assert_path_exists libexec/"integrations/hermes/plugin.yaml"
     assert_match "thehivecomb", shell_output("#{bin}/thehivecomb --help")
   end
 end
