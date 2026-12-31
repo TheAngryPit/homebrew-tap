@@ -10,16 +10,16 @@ brew install theangrypit/tap/mailcrawl
 
 | Formula | What it is |
 |---|---|
-| [mailcrawl](https://github.com/TheAngryPit/mailcrawl) | Local mail archive with search, thread reads and a read-only MCP server |
-| [mailcrawl-blood](https://github.com/TheAngryPit/mailcrawl/releases/tag/blood-0.11.0) | Native MailCrawl for Apple silicon on macOS 15 or later. Installs alongside `mailcrawl` |
+| [mailcrawl](https://github.com/TheAngryPit/mailcrawl) | Local mail search in Blood for Apple silicon on macOS 15 or later |
 | [thehivecomb](https://github.com/TheAngryPit/TheHiveComb) | Local skill vault gateway for Apple silicon and Linux x86_64 (Ubuntu 24.04 preview) |
 
-## MailCrawl Blood
+## MailCrawl
 
-```sh
-brew install theangrypit/tap/mailcrawl-blood
-mailcrawl-blood --help
-```
+Run `mailcrawl --help` after installation. The old `mailcrawl-blood` name points to the same executable.
+
+If the separate `mailcrawl-blood` formula is still linked, run `brew unlink theangrypit/tap/mailcrawl-blood` before installing or upgrading `theangrypit/tap/mailcrawl`. Keep the old keg until you verify the new command. Check `type -a mailcrawl` for older launchers on your PATH.
+
+Upgrading from Python changes the executable and platform requirements. Back up the archive and configuration before upgrading. Installation does not convert data or change scheduled jobs. Review the [profile transfer guide](https://github.com/TheAngryPit/mailcrawl/blob/main/src/blood/mailcrawl/PRIVATE-CANDIDATE.md#rehearse-a-transfer-from-python) before using existing data.
 
 Keyword search works without a model. For optional semantic search, run `mailcrawl-embeddings status` to see the local options before downloading anything.
 
@@ -45,27 +45,9 @@ When the gateway is idle, run `brew update` and `brew upgrade theangrypit/tap/th
 
 We verify both archives from the immutable GitHub release before updating their checksums here.
 
-## How a Mailcrawl release gets here
+## Updating MailCrawl
 
-1. A version tag on the tool's repo starts its `release` workflow. Only the owner can create version tags.
-2. That workflow builds the files in GitHub Actions, runs the tool's checks, attests where the files were built, and publishes them to an immutable GitHub release.
-3. `update formula` in this repo downloads the release, refuses it unless the attestation came from that repo's `release.yml` and the checksum matches, then installs and tests the formula and opens a pull request.
-4. The owner merges it. Every formula pins the file's SHA-256, so Homebrew refuses a file that changed after release.
-
-## Repository settings this relies on
-
-Code can't hold these, so they are set on GitHub:
-
-- Each tool's repo has a tag ruleset on `v*` that only the owner can bypass, so nobody else can cut a release.
-- Each tool's repo has immutable releases turned on, so a published file can't be replaced.
-- This repo allows GitHub Actions to create pull requests, and `main` takes changes only through a pull request. A pull request opened by `update formula` gets no `tap tests` run of its own (GitHub starts no workflow from its own token), so that update run's link in the pull request body is its check.
-
-## Check a file yourself
-
-```bash
-gh release download v0.1.0 --repo TheAngryPit/mailcrawl --pattern 'mailcrawl-0.1.0.tar.gz'
-gh attestation verify mailcrawl-0.1.0.tar.gz --repo TheAngryPit/mailcrawl
-```
+Check the runtime and optional setup archives against the [published release](https://github.com/TheAngryPit/mailcrawl/releases/tag/blood-0.11.0). Pin both SHA-256 digests in the formula. Submit changes by pull request. The owner merges after the tap checks pass.
 
 ## Development
 
