@@ -11,7 +11,17 @@ brew install theangrypit/tap/mailcrawl
 | Formula | What it is |
 |---|---|
 | [mailcrawl](https://github.com/TheAngryPit/mailcrawl) | Local mail archive with search, thread reads and a read-only MCP server |
+| [mailcrawl-blood](https://github.com/TheAngryPit/mailcrawl/releases/tag/blood-0.11.0) | Native MailCrawl for Apple silicon on macOS 15 or later. Installs alongside `mailcrawl` |
 | [thehivecomb](https://github.com/TheAngryPit/TheHiveComb) | Local skill vault gateway for Apple silicon and Linux x86_64 (Ubuntu 24.04 preview) |
+
+## MailCrawl Blood
+
+```sh
+brew install theangrypit/tap/mailcrawl-blood
+mailcrawl-blood --help
+```
+
+Keyword search works without a model. For optional semantic search, run `mailcrawl-embeddings status` to see the local options before downloading anything.
 
 ## TheHiveComb beta
 
