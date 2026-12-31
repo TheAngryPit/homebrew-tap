@@ -49,6 +49,8 @@ class MailcrawlBlood < Formula
     profile = testpath.realpath/".mailcrawl-native"
     profile.mkpath
     (profile/"home").mkpath
+    chmod 0700, profile
+    chmod 0700, profile/"home"
     mbox = profile/"sample.mbox"
     mbox.write <<~MBOX
       From 1501@example.com Thu Jan 02 10:00:00 +0000 2020
