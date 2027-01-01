@@ -33,11 +33,13 @@ brew install theangrypit/tap/thehivecomb
 thehivecomb --version
 ```
 
-Expect `0.1.0-beta.9.2`. The gateway requires Node 26.15.1 or a newer 26.x patch. If `"$(brew --prefix node@26)/bin/node" --version` shows an older patch, run `brew upgrade node@26` before starting the gateway.
+Expect `0.1.0-beta.9.3`. The gateway requires Node 26.15.1 or a newer 26.x patch. If `"$(brew --prefix node@26)/bin/node" --version` shows an older patch, run `brew upgrade node@26` before starting the gateway.
 
-**Try Hermes.** The [sample walkthrough](https://github.com/TheAngryPit/TheHiveComb/blob/v0.1.0-beta.9.2/docs/hermes.md) uses a separate profile. You can try the shared vault without a Jev key and remove the connection when you finish.
+**Try Hermes.** The [sample walkthrough](https://github.com/TheAngryPit/TheHiveComb/blob/v0.1.0-beta.9.3/docs/hermes.md) uses a separate profile. You can try the shared vault without a Jev key and remove the connection when you finish.
 
-**Upgrade from beta.8 or beta.9.** Read the [update and rollback guide](https://github.com/TheAngryPit/TheHiveComb/blob/v0.1.0-beta.9.2/docs/upgrade.md) before upgrading. Keep a private backup, the old service command and verified copies of the old gateway and plugin. Homebrew can remove the previous version. For a ClawHub plugin, confirm that [the matching version](https://github.com/TheAngryPit/TheHiveComb/blob/v0.1.0-beta.9.2/docs/clawhub.md#update-a-clawhub-copy) is available first.
+**Try Pi Roam.** The [optional plugin](https://github.com/TheAngryPit/TheHiveComb/blob/v0.1.0-beta.9.3/integrations/pi/roam/README.md) can give each main session its own vault. It stays off unless you install and enable it. A shared MCP connector still shares access.
+
+**Upgrade from beta.8 or beta.9.** Read the [update and rollback guide](https://github.com/TheAngryPit/TheHiveComb/blob/v0.1.0-beta.9.3/docs/upgrade.md) before upgrading. Keep a private backup, the old service command and verified copies of the old gateway and plugin. Homebrew can remove the previous version. For a ClawHub plugin, confirm that [the matching version](https://github.com/TheAngryPit/TheHiveComb/blob/v0.1.0-beta.9.3/docs/clawhub.md#update-a-clawhub-copy) is available first.
 
 When the gateway is idle, run `brew update` and `brew upgrade theangrypit/tap/thehivecomb`. Restart the service with its existing settings. Check the linked plugin result at startup. Update a ClawHub install separately and restart OpenClaw when idle. Check one known skill before removing your backup.
 
