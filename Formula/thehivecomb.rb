@@ -3,9 +3,11 @@ class Thehivecomb < Formula
   homepage "https://github.com/TheAngryPit/TheHiveComb"
   if OS.mac?
     url "https://github.com/TheAngryPit/TheHiveComb/releases/download/v0.1.0-beta.9.2/thehivecomb-0.1.0-beta.9.2-darwin-arm64.dmg", using: :nounzip
+    version "0.1.0-beta.9.2"
     sha256 "385e597b4b1952752b00404223febc74095ac11e5bd9ee13f37fd787b6e8ae16"
   else
     url "https://github.com/TheAngryPit/TheHiveComb/releases/download/v0.1.0-beta.9.2/thehivecomb-0.1.0-beta.9.2-linux-x64.tar.gz"
+    version "0.1.0-beta.9.2"
     sha256 "9becea328a97fba173ee83634e597e885833495be3d4121fe66a7aae5a227615"
   end
   license "MIT"
@@ -57,7 +59,11 @@ class Thehivecomb < Formula
         unless payload.directory?
           Dir.mktmpdir("thehivecomb-", root.to_s) do |dir|
             raise "TheHiveComb extraction failed" unless system(ARGV.fetch(1), "x", "-y", "-sns-", "-o#{dir}", image.to_s)
-            extracted = Pathname(dir)/"thehivecomb"
+            volume = Pathname(dir)/"TheHiveComb"
+            raise "Unexpected TheHiveComb volume link" if volume.symlink?
+
+            extracted = volume/"thehivecomb"
+            extracted = Pathname(dir)/"thehivecomb" unless extracted.directory?
             raise "TheHiveComb payload missing" unless extracted.directory? && !extracted.symlink?
 
             FileUtils.mv extracted, payload
@@ -77,7 +83,7 @@ class Thehivecomb < Formula
         }
         expected.each do |name, digest|
           file = payload/name
-          raise "TheHiveComb native file checksum mismatch" unless file.file? && !file.symlink? &&
+          raise "TheHiveComb native file checksum mismatch for #{name}" unless file.file? && !file.symlink? &&
                                                                    Digest::SHA256.file(file).hexdigest == digest
 
           raise "TheHiveComb signature verification failed" unless system("/usr/bin/codesign", "--verify", "--strict", file.to_s)
