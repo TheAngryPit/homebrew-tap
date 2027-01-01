@@ -33,15 +33,15 @@ brew install theangrypit/tap/thehivecomb
 thehivecomb --version
 ```
 
-Expect `0.1.0-beta.7`. The gateway requires Node 26.15.1 or a newer 26.x patch. If `"$(brew --prefix node@26)/bin/node" --version` shows an older patch, run `brew upgrade node@26` before starting the gateway.
+Expect `0.1.0-beta.9`. The gateway requires Node 26.15.1 or a newer 26.x patch. If `"$(brew --prefix node@26)/bin/node" --version` shows an older patch, run `brew upgrade node@26` before starting the gateway.
 
-**Try Hermes.** The [sample walkthrough](https://github.com/TheAngryPit/TheHiveComb/blob/v0.1.0-beta.7/docs/hermes.md) uses a separate profile. You can try the shared vault without a Jev key and remove the connection when you finish.
+**Try Hermes.** The [sample walkthrough](https://github.com/TheAngryPit/TheHiveComb/blob/v0.1.0-beta.9/docs/hermes.md) uses a separate profile. You can try the shared vault without a Jev key and remove the connection when you finish.
 
-**Upgrade from beta.6.** Read the [update and rollback guide](https://github.com/TheAngryPit/TheHiveComb/blob/v0.1.0-beta.7/docs/upgrade.md) before upgrading. Keep a private backup, the old service command and verified copies of the old gateway and plugin. Homebrew can remove the previous version. For a ClawHub plugin, confirm that [the matching version](https://github.com/TheAngryPit/TheHiveComb/blob/v0.1.0-beta.7/docs/clawhub.md#update-a-clawhub-copy) is available first.
+**Upgrade from beta.8.** Read the [update and rollback guide](https://github.com/TheAngryPit/TheHiveComb/blob/v0.1.0-beta.9/docs/upgrade.md) before upgrading. Keep a private backup, the old service command and verified copies of the old gateway and plugin. Homebrew can remove the previous version. For a ClawHub plugin, confirm that [the matching version](https://github.com/TheAngryPit/TheHiveComb/blob/v0.1.0-beta.9/docs/clawhub.md#update-a-clawhub-copy) is available first.
 
 When the gateway is idle, run `brew update` and `brew upgrade theangrypit/tap/thehivecomb`. Restart the service with its existing settings. Check the linked plugin result at startup. Update a ClawHub install separately and restart OpenClaw when idle. Check one known skill before removing your backup.
 
-**On an older beta?** Use the [beta.4 to beta.5 steps](https://github.com/TheAngryPit/TheHiveComb/blob/v0.1.0-beta.5/docs/upgrade.md) and [beta.5 to beta.6 steps](https://github.com/TheAngryPit/TheHiveComb/blob/v0.1.0-beta.6/docs/upgrade.md) as needed. Use the archived releases for the intermediate versions. Homebrew installs the current formula.
+**On an older beta?** Use the [beta.4 to beta.5 steps](https://github.com/TheAngryPit/TheHiveComb/blob/v0.1.0-beta.5/docs/upgrade.md) and [beta.5 to beta.6 steps](https://github.com/TheAngryPit/TheHiveComb/blob/v0.1.0-beta.6/docs/upgrade.md) and the [beta.7](https://github.com/TheAngryPit/TheHiveComb/blob/v0.1.0-beta.7/docs/upgrade.md) and [beta.8](https://github.com/TheAngryPit/TheHiveComb/blob/v0.1.0-beta.8/docs/upgrade.md) guides as needed. Use the archived releases for the intermediate versions. Homebrew installs the current formula.
 
 We verify both archives from the immutable GitHub release before updating their checksums here.
 
