@@ -2,13 +2,13 @@ class Thehivecomb < Formula
   desc "Local skill vault gateway"
   homepage "https://github.com/TheAngryPit/TheHiveComb"
   if OS.mac?
-    url "https://github.com/TheAngryPit/TheHiveComb/releases/download/v0.1.0-beta.9.3/thehivecomb-0.1.0-beta.9.3-darwin-arm64.dmg", using: :nounzip
-    version "0.1.0-beta.9.3"
-    sha256 "65e9f23c37946938a79c03c5835c701ed23edaea33677ec964a8c73cc5355e7a"
+    url "https://github.com/TheAngryPit/TheHiveComb/releases/download/v0.1.0-beta.9.4/thehivecomb-0.1.0-beta.9.4-darwin-arm64.dmg", using: :nounzip
+    version "0.1.0-beta.9.4"
+    sha256 "500b70852918b93eafd3cded9ce03fe03fccfbbbb9eadbafacd9f14cde8c67d2"
   else
-    url "https://github.com/TheAngryPit/TheHiveComb/releases/download/v0.1.0-beta.9.3/thehivecomb-0.1.0-beta.9.3-linux-x64.tar.gz"
-    version "0.1.0-beta.9.3"
-    sha256 "e4b1e8e409cc0827853d53151c645da0386554d5213a453f5a94d466ee014fb3"
+    url "https://github.com/TheAngryPit/TheHiveComb/releases/download/v0.1.0-beta.9.4/thehivecomb-0.1.0-beta.9.4-linux-x64.tar.gz"
+    version "0.1.0-beta.9.4"
+    sha256 "6f7a9a2c08f33f95c2cb9ef2d6351d441ef081a445bb34f97111c8cba9b6a72e"
   end
   license "MIT"
 
@@ -25,7 +25,7 @@ class Thehivecomb < Formula
 
   def install
     if OS.mac?
-      libexec.install "thehivecomb-0.1.0-beta.9.3-darwin-arm64.dmg"
+      libexec.install "thehivecomb-0.1.0-beta.9.4-darwin-arm64.dmg"
     else
       root = File.directory?("thehivecomb/bin") ? "thehivecomb" : "."
       cd root do
@@ -49,8 +49,8 @@ class Thehivecomb < Formula
         require "pathname"
         require "tmpdir"
         root = Pathname(ARGV.fetch(0))
-        expected_image = "65e9f23c37946938a79c03c5835c701ed23edaea33677ec964a8c73cc5355e7a"
-        image = root/"thehivecomb-0.1.0-beta.9.3-darwin-arm64.dmg"
+        expected_image = "500b70852918b93eafd3cded9ce03fe03fccfbbbb9eadbafacd9f14cde8c67d2"
+        image = root/"thehivecomb-0.1.0-beta.9.4-darwin-arm64.dmg"
         raise "TheHiveComb disk image checksum mismatch" if Digest::SHA256.file(image).hexdigest != expected_image
 
         payload = root/"payload"
@@ -71,15 +71,15 @@ class Thehivecomb < Formula
         end
 
         expected = {
-          "bin/comb-gateway"                       => "c3b1d6b671594986a55e0e20a3c4f317bed237888debed114e99de13bc638a74",
-          "lib/libcrypto.4.dylib"                  => "069f0217ea5d7162e7ae0e007985d939e502752dd256af758a70bf0bf187a11d",
-          "lib/libicudata.79.dylib"                => "46c0748b1c79f3dc2de51b541524512e22597e81e64bc6a162484763003e4d44",
-          "lib/libicui18n.79.dylib"                => "dbd6aad90cb504d62d0345d0c0c747136208a779c7e0b6f5a4f8cf2904cb2cc5",
-          "lib/libicuuc.79.dylib"                  => "6d6554e75ac926f0caa6185111dad1b42da97a3cf1fc40f061979381f1340fd3",
-          "lib/libllhttp.9.5.dylib"                => "e551038ec1077ff9d1f497ced0c6549374c9adf90837c1677d015d99b4679a07",
-          "lib/libsqlite3.dylib"                   => "96501b30a99d6329b47d78a0db24c90cb62c18cb2b9f1cd801ce6450bfff6f27",
-          "lib/libyaml-0.2.dylib"                  => "df0bbccec176f328774c3c04430b55f65abb40af88ab19d311a7dd7631e3cdb4",
-          "dist/src/native/comb-hook-darwin-arm64" => "b3cd345511a5b35a8169950b9c383e3e60bf22eaeb505c96bc40b65a04537cd4",
+          "bin/comb-gateway"                       => "7c069ac09aa171d9f7a1ec4db5b38d6407a09d3de1f9ea1fd9c31bef78d06540",
+          "lib/libcrypto.4.dylib"                  => "ab43ed7c988941bd4709d2bc1ce40e482bc22ce2c172e5165fd50f7354235455",
+          "lib/libicudata.79.dylib"                => "256954de47198c716789520a794801b54aa1b7addb86ec11167ff51d7ffc4a2a",
+          "lib/libicui18n.79.dylib"                => "819093fce3bdfc03d418612dc7c9bef1533747c7df4bf16b70dd0ba7765f9f03",
+          "lib/libicuuc.79.dylib"                  => "b33cb967d7e8b0f62141a001ba413a79cf11962ec7f24a1061c75ab24bb17c0c",
+          "lib/libllhttp.9.5.dylib"                => "a88ab50342a59a65f345b6decf478aced8b625303b5114934cb42596a6d40af7",
+          "lib/libsqlite3.dylib"                   => "281bcbdeb79c61df3155722836e35aad881debe47054bf9f9c04677258dbb08b",
+          "lib/libyaml-0.2.dylib"                  => "677a07452b0db33ecc3bfb4f7506643108024848eb14ce1ac5870f9d018f1309",
+          "dist/src/native/comb-hook-darwin-arm64" => "1db54095cb44ce3f4f86f04b63a2728a55771d2a96e2be3680bdb817621369b5",
         }
         expected.each do |name, digest|
           file = payload/name
@@ -106,14 +106,14 @@ class Thehivecomb < Formula
   def caveats
     <<~EOS
       Third-party notices:
-        https://github.com/TheAngryPit/TheHiveComb/releases/download/v0.1.0-beta.9.3/THIRD-PARTY-beta.9.3.md
+        https://github.com/TheAngryPit/TheHiveComb/releases/download/v0.1.0-beta.9.4/THIRD-PARTY-beta.9.4.md
       Corresponding Linux library sources:
-        https://github.com/TheAngryPit/TheHiveComb/releases/download/v0.1.0-beta.9.3/thehivecomb-0.1.0-beta.9.3-linux-x64-sources.tar
+        https://github.com/TheAngryPit/TheHiveComb/releases/download/v0.1.0-beta.9.4/thehivecomb-0.1.0-beta.9.4-linux-x64-sources.tar
     EOS
   end
 
   test do
-    assert_equal "0.1.0-beta.9.3", shell_output("#{bin}/thehivecomb --version").strip
+    assert_equal "0.1.0-beta.9.4", shell_output("#{bin}/thehivecomb --version").strip
     assert_path_exists libexec/"integrations/hermes/plugin.yaml"
     assert_path_exists libexec/"bin/comb-gateway"
     assert_path_exists libexec/"integrations/pi/roam-stdio.mjs"
